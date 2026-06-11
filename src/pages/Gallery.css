@@ -1,0 +1,367 @@
+/* Gallery Hero */
+.gallery-page {
+  padding-top: 0;
+}
+
+.gallery-hero {
+  position: relative;
+  height: 50vh;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.gallery-hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.gallery-hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(61, 18, 2, 0.9) 0%,
+    rgba(186, 61, 3, 0.8) 100%
+  );
+}
+
+.gallery-hero-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.gallery-hero-content .page-subtitle {
+  display: block;
+  font-family: var(--font-accent);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-golf);
+  margin-bottom: 1rem;
+}
+
+.gallery-hero-content h1 {
+  font-size: clamp(3rem, 6vw, 5rem);
+  color: var(--color-cream);
+  margin-bottom: 1rem;
+}
+
+.gallery-hero-content p {
+  font-size: 1.2rem;
+  color: rgba(253, 248, 243, 0.8);
+}
+
+/* Gallery Section */
+.gallery-section {
+  padding: var(--section-padding) 0;
+  background: var(--color-cream);
+}
+
+/* Filters */
+.gallery-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.filter-btn {
+  padding: 0.75rem 1.75rem;
+  font-family: var(--font-accent);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-black-bean);
+  background: transparent;
+  border: 2px solid rgba(61, 18, 2, 0.15);
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s var(--transition-smooth);
+}
+
+.filter-btn:hover {
+  border-color: var(--color-mahogany);
+  color: var(--color-mahogany);
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, var(--color-mahogany), var(--color-cadmium-orange));
+  border-color: transparent;
+  color: var(--color-cream);
+}
+
+/* Gallery Grid */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+.gallery-item {
+  cursor: pointer;
+}
+
+.gallery-item-image {
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  box-shadow: 0 10px 40px rgba(61, 18, 2, 0.1);
+}
+
+.gallery-item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--transition-smooth);
+}
+
+.gallery-item:hover .gallery-item-image img {
+  transform: scale(1.1);
+}
+
+.gallery-item-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to top,
+    rgba(61, 18, 2, 0.9) 0%,
+    rgba(61, 18, 2, 0.3) 50%,
+    transparent 100%
+  );
+  display: flex;
+  align-items: flex-end;
+  padding: 2rem;
+  opacity: 0;
+  transition: opacity 0.4s var(--transition-smooth);
+}
+
+.gallery-item:hover .gallery-item-overlay {
+  opacity: 1;
+}
+
+.gallery-item-content {
+  color: var(--color-cream);
+  width: 100%;
+}
+
+.gallery-item-content h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.25rem;
+}
+
+.gallery-item-content p {
+  font-size: 0.95rem;
+  color: rgba(253, 248, 243, 0.7);
+}
+
+.view-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  background: rgba(253, 248, 243, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.4s, transform 0.4s;
+}
+
+.gallery-item:hover .view-icon {
+  opacity: 1;
+}
+
+.view-icon svg {
+  width: 24px;
+  height: 24px;
+  color: var(--color-cream);
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(26, 10, 2, 0.95);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  cursor: pointer;
+}
+
+.lightbox-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  cursor: default;
+}
+
+.lightbox-content img {
+  max-width: 100%;
+  max-height: 80vh;
+  border-radius: 10px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-info {
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
+.lightbox-info h3 {
+  font-size: 1.5rem;
+  color: var(--color-cream);
+  margin-bottom: 0.5rem;
+}
+
+.lightbox-info p {
+  font-size: 1rem;
+  color: rgba(253, 248, 243, 0.6);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -3rem;
+  right: 0;
+  width: 50px;
+  height: 50px;
+  background: rgba(253, 248, 243, 0.1);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.lightbox-close:hover {
+  background: var(--color-mahogany);
+}
+
+.lightbox-close svg {
+  width: 24px;
+  height: 24px;
+  color: var(--color-cream);
+}
+
+/* Instagram CTA */
+.instagram-cta {
+  padding: 5rem 0;
+  background: var(--color-black-bean);
+}
+
+.instagram-content {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.instagram-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 2rem;
+  background: linear-gradient(135deg, var(--color-mahogany), var(--color-cadmium-orange));
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.instagram-icon svg {
+  width: 40px;
+  height: 40px;
+  color: var(--color-cream);
+}
+
+.instagram-content h2 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  color: var(--color-cream);
+  margin-bottom: 1rem;
+}
+
+.instagram-content p {
+  font-size: 1.1rem;
+  color: rgba(253, 248, 243, 0.7);
+  margin-bottom: 2rem;
+  line-height: 1.7;
+}
+
+.instagram-content .btn-primary {
+  display: inline-flex;
+}
+
+.instagram-content .btn-primary svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.3s;
+}
+
+.instagram-content .btn-primary:hover svg {
+  transform: translate(3px, -3px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .gallery-hero {
+    height: 40vh;
+    min-height: 300px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    max-width: 450px;
+    margin: 0 auto;
+  }
+
+  .lightbox {
+    padding: 1rem;
+  }
+
+  .lightbox-close {
+    top: -2.5rem;
+    width: 40px;
+    height: 40px;
+  }
+
+  .instagram-icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .instagram-icon svg {
+    width: 30px;
+    height: 30px;
+  }
+}
